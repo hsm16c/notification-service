@@ -1,0 +1,336 @@
+{
+  "info": {
+    "name": "Notification Service API",
+    "description": "Collection complète pour tester le service de notifications",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "1. Créer une notification (Message)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": {{user_id}},\n  \"type\": \"message\",\n  \"channel\": \"in_app\",\n  \"title\": \"Nouveau message\",\n  \"content\": \"Vous avez reçu un nouveau message de Jean Dupont\",\n  \"sender_id\": \"user_123\",\n  \"meta\": {\n    \"message_id\": \"msg_456\",\n    \"conversation_id\": \"conv_789\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/notifications",
+          "host": ["{{base_url}}"],
+          "path": ["notifications"]
+        }
+      }
+    },
+    {
+      "name": "2. Créer une notification (Appel)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": {{user_id}},\n  \"type\": \"call\",\n  \"channel\": \"push\",\n  \"title\": \"Appel manqué\",\n  \"content\": \"Marie Martin a essayé de vous appeler\",\n  \"sender_id\": \"user_456\",\n  \"meta\": {\n    \"call_id\": \"call_123\",\n    \"duration\": 0,\n    \"call_type\": \"video\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/notifications",
+          "host": ["{{base_url}}"],
+          "path": ["notifications"]
+        }
+      }
+    },
+    {
+      "name": "3. Créer une notification (Média)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": {{user_id}},\n  \"type\": \"media\",\n  \"channel\": \"in_app\",\n  \"title\": \"Nouveau fichier partagé\",\n  \"content\": \"Pierre a partagé un document avec vous\",\n  \"sender_id\": \"user_789\",\n  \"meta\": {\n    \"file_id\": \"file_001\",\n    \"file_name\": \"rapport_mensuel.pdf\",\n    \"file_size\": 2048576\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/notifications",
+          "host": ["{{base_url}}"],
+          "path": ["notifications"]
+        }
+      }
+    },
+    {
+      "name": "4. Lister toutes les notifications",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/notifications?user_id={{user_id}}&per_page=10",
+          "host": ["{{base_url}}"],
+          "path": ["notifications"],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            },
+            {
+              "key": "per_page",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Lister les notifications non lues",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/notifications?user_id={{user_id}}&is_read=false",
+          "host": ["{{base_url}}"],
+          "path": ["notifications"],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            },
+            {
+              "key": "is_read",
+              "value": "false"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Filtrer par type (messages)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/notifications?user_id={{user_id}}&type=message",
+          "host": ["{{base_url}}"],
+          "path": ["notifications"],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            },
+            {
+              "key": "type",
+              "value": "message"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Compter les notifications non lues",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/notifications/user/unread-count?user_id={{user_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["notifications", "user", "unread-count"],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Récupérer les statistiques",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/notifications/user/stats?user_id={{user_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["notifications", "user", "stats"],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "9. Afficher une notification (remplacer :id)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/notifications/:notification_id?user_id={{user_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["notifications", ":notification_id"],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            }
+          ],
+          "variable": [
+            {
+              "key": "notification_id",
+              "value": "REMPLACER_PAR_UN_ID"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. Marquer une notification comme lue",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": {{user_id}},\n  \"is_read\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/notifications/:notification_id",
+          "host": ["{{base_url}}"],
+          "path": ["notifications", ":notification_id"],
+          "variable": [
+            {
+              "key": "notification_id",
+              "value": "REMPLACER_PAR_UN_ID"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Marquer toutes comme lues",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": {{user_id}}\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/notifications/user/mark-all-read",
+          "host": ["{{base_url}}"],
+          "path": ["notifications", "user", "mark-all-read"]
+        }
+      }
+    },
+    {
+      "name": "12. Supprimer une notification",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/notifications/:notification_id?user_id={{user_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["notifications", ":notification_id"],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            }
+          ],
+          "variable": [
+            {
+              "key": "notification_id",
+              "value": "REMPLACER_PAR_UN_ID"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "13. Supprimer toutes les notifications lues",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/notifications/user/delete-read?user_id={{user_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["notifications", "user", "delete-read"],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "14. Récupérer les notifications non lues (endpoint dédié)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/notifications/user/unread?user_id={{user_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["notifications", "user", "unread"],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "{{user_id}}"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
